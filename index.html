@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prince Kevin Solon — BSIT Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <!-- jQuery via CDN (loaded BEFORE script.js) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== VISITOR GREETING OVERLAY ===== -->
+  <div id="greeting-overlay">
+    <div id="greeting-box">
+      <div class="greeting-logo">PKS<span>.</span></div>
+      <p class="greeting-label">// IDENTIFY YOURSELF</p>
+      <input type="text" id="visitor-input" placeholder="Enter your name..." />
+      <button id="greeting-btn">ACCESS PORTFOLIO</button>
+    </div>
+  </div>
+
+  <!-- ===== SCANLINES OVERLAY ===== -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="nav-brand">PKS<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="dark-mode-toggle" title="Toggle theme">◑</button>
+  </nav>
+
+  <!-- ===== ABOUT / HERO ===== -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-photo-wrap">
+        <div class="photo-ring">
+          <img src="assets/profile.svg" alt="Prince Kevin Solon profile photo" class="profile-photo" />
+        </div>
+        <div class="photo-glow" aria-hidden="true"></div>
+      </div>
+      <div class="about-text">
+        <p class="hello-tag">// Hello, <span id="visitor-name-display">visitor</span></p>
+        <h1 class="hero-name">Prince Kevin<br/><span class="name-accent">Solon</span></h1>
+        <p class="hero-title">&lt; BSIT Student &amp; Aspiring Web Developer /&gt;</p>
+        <p class="hero-bio">
+          I craft responsive, interactive web experiences using modern HTML, CSS, and JavaScript.
+          Currently leveling up my full-stack skills — one project at a time.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Hire Me</a>
+          <a href="#projects" class="btn-outline">View Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="title-num">01.</span> Education</h2>
+      <div class="edu-cards">
+        <div class="edu-card">
+          <span class="edu-year">2022 – Present</span>
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p class="edu-school">Mindanao State University — Iligan Institute of Technology</p>
+          <p class="edu-note">Major in Web &amp; Mobile Development</p>
+        </div>
+        <div class="edu-card">
+          <span class="edu-year">2018 – 2022</span>
+          <h3>Senior High School — ICT Strand</h3>
+          <p class="edu-school">Cagayan de Oro City National High School</p>
+          <p class="edu-note">With High Honors</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="title-num">02.</span> Skills</h2>
+      <div class="skill-filters">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="frontend">FRONTEND</button>
+        <button class="filter-btn" data-filter="backend">BACKEND</button>
+        <button class="filter-btn" data-filter="tools">TOOLS</button>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+      <div class="skills-toggle-wrap">
+        <button id="skills-toggle-btn" class="btn-outline">View Certifications ▾</button>
+        <div id="certifications-panel" style="display:none;">
+          <ul class="cert-list">
+            <li><span class="cert-icon">▹</span> Responsive Web Design — freeCodeCamp</li>
+            <li><span class="cert-icon">▹</span> JavaScript Algorithms &amp; Data Structures — freeCodeCamp</li>
+            <li><span class="cert-icon">▹</span> Introduction to Cybersecurity — Cisco NetAcad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="title-num">03.</span> Projects</h2>
+      <div class="project-search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="project-search" placeholder="Search projects..." />
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+      <p id="no-results" style="display:none;" class="no-results-msg">// No projects found.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="section-inner contact-inner">
+      <h2 class="section-title"><span class="title-num">04.</span> Contact</h2>
+      <p class="contact-sub">Got a project or opportunity? Let's connect.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Your full name" />
+            <span class="err-msg" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="your@email.com" />
+            <span class="err-msg" id="err-email"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message <span class="req">*</span></label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project or idea..."></textarea>
+          <span class="err-msg" id="err-message"></span>
+        </div>
+        <button type="submit" class="btn-primary" id="send-btn">Send Message</button>
+        <div id="form-feedback" class="form-feedback"></div>
+      </form>
+
+      <table class="contact-table">
+        <caption>// Connect With Me</caption>
+        <thead>
+          <tr><th>Platform</th><th>Handle</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub</td><td><a href="#">@princesolon</a></td></tr>
+          <tr><td>LinkedIn</td><td><a href="#">/in/princesolon</a></td></tr>
+          <tr><td>Email</td><td><a href="mailto:prince@email.com">prince@email.com</a></td></tr>
+          <tr><td>Facebook</td><td><a href="#">Prince Kevin Solon</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="footer-name">Prince Kevin Solon</span> · BSIT · Built with HTML, CSS, JS &amp; jQuery · <span class="footer-year">2025</span></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
